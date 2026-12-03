@@ -35,4 +35,5 @@ Highlights:
     - Profile photos stored in S3-compatible storage
     - Dockerized and self-hosted on Dokploy, with health checks and migrations on every deploy
 
-![Watchparty](/project/watchparty/cover.png)
+![Watchparty](/project/watchparty/list-view.png)
+![Watchparty](/project/watchparty/search-view.png)
