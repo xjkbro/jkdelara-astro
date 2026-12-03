@@ -16,16 +16,25 @@
 			const share = await fetch(`${UMAMI}/api/share/${SHARE_ID}`).then(
 				(r) => r.json()
 			);
-			const params = new URLSearchParams({
-				startAt: "0",
-				endAt: String(Date.now()),
-				url: location.pathname,
-			});
-			const stats = await fetch(
-				`${UMAMI}/api/websites/${share.websiteId}/stats?${params}`,
-				{ headers: { "x-umami-share-token": share.token } }
-			).then((r) => r.json());
-			const count = Number(stats.pageviews);
+			// Umami matches `path` exactly, and visits may be recorded with or
+			// without a trailing slash, so count both forms.
+			const base = location.pathname.replace(/\/+$/, "") || "/";
+			const paths = base === "/" ? ["/"] : [base, `${base}/`];
+			const counts = await Promise.all(
+				paths.map(async (path) => {
+					const params = new URLSearchParams({
+						startAt: "0",
+						endAt: String(Date.now()),
+						path,
+					});
+					const stats = await fetch(
+						`${UMAMI}/api/websites/${share.websiteId}/stats?${params}`,
+						{ headers: { "x-umami-share-token": share.token } }
+					).then((r) => r.json());
+					return Number(stats.pageviews);
+				})
+			);
+			const count = counts.reduce((a, b) => a + b, 0);
 			if (!Number.isFinite(count) || count < 1) return;
 			el.textContent = `${count.toLocaleString()} ${count === 1 ? "view" : "views"}`;
 			el.classList.remove("hidden");
