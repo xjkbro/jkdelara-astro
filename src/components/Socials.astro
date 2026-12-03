@@ -3,10 +3,22 @@ import SocialItem from "./SocialItem.astro";
 ---
 
 <ul class="min-w-[27vw] text-right flex flex-col gap-4 pr-4 md:pr-8">
-	<SocialItem social="Twitter" link="https://twitter.com/json_delara" />
-	<SocialItem social="Instagram" link="https://instagram.com/jkbro" />
-	<SocialItem social="GitHub" link="https://github.com/xjkbro" />
-	<SocialItem social="LeetCode" link="https://leetcode.com/xjkbro" />
+	<li>
+		<!-- Address is assembled on click so it never appears in the HTML. -->
+		<a href="#contact" id="email-link" data-u="amFzb25reWxlZGVsYXJh" data-d="Z21haWwuY29t">Email</a>
+	</li>
 	<SocialItem social="LinkedIn" link="https://linkedin.com/in/jkdelara" />
+	<SocialItem social="GitHub" link="https://github.com/xjkbro" />
+	<SocialItem social="Twitter" link="https://twitter.com/json_delara" />
+	<SocialItem social="LeetCode" link="https://leetcode.com/xjkbro" />
 	<SocialItem social="Resume" link="/resume.pdf" />
 </ul>
+
+<script>
+	const link = document.getElementById("email-link");
+	link?.addEventListener("click", (e) => {
+		e.preventDefault();
+		const { u, d } = link.dataset;
+		window.location.href = `mailto:${atob(u!)}@${atob(d!)}`;
+	});
+</script>
