@@ -1,18 +1,20 @@
 ---
 title: Southbay Math Circle
-description: An non-profit organization website for math education in the Southbay area
+description: "A rebuild of a math-education nonprofit's website, made as a pitch."
 date: 2022-11-24T03:55:29.010Z
 image: /project/southbaymathcircle/cover.webp
 feature: false
 technologies:
     - NextJS
     - TailwindCSS
+    - Framer Motion
+    - Nodemailer
 layout: ../../layouts/ProjectsLayout.astro
 type: project
 github: https://github.com/xjkbro/sbmc-nextjs
-demo: https://sbmc-nextjs.vercel.app/
+live: https://sbmc-nextjs.vercel.app/
 ---
 
-A remake of a non-profit organization lead by ICPDAS USA CEO's wife. This website was originally made with PHP and hosted on GoDaddy. In the attempt to minimize spending on the website and provide security to the information of the organization, I pitched my idea to use my set of skills to develop a faster and secure website using Next.js 13 and TailwindCSS.
+The organization's website was PHP on shared hosting. I built a faster, cheaper and more secure prototype to pitch as a replacement.
 
-[SouthbayMathCircle](https://southbaymathcircle.org/)
+It has 13 pages: programs, tournament information, galleries, news, a board and mentors, FAQ, and sponsors, plus mentor and volunteer forms that send email. I left the company before I could present it.

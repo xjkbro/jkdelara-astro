@@ -1,15 +1,21 @@
 ---
 title: Quark
-description: Particle Engine for Language Quorum
+description: "A particle engine for the Quorum programming language, built for my university's senior design competition."
 date: 2019-09-23T00:22:19.706Z
 image: /project/quark/cover.png
-feature: true
+feature: false
 technologies:
     - Quorum
+    - OpenGL
+    - JSON
 layout: ../../layouts/ProjectsLayout.astro
 type: project
 github: https://github.com/xjkbro/Quorum-Particle-Engine
-demo: https://youtu.be/gK8kDMXOfNY
+video: https://youtu.be/gK8kDMXOfNY
 ---
 
-Quark is a particle engine/library that I helped create with a few peers for our University's Engineering Senior Design competition. We were tasked to create a particle engine with our professors Evidence based language Quorum. Basically everything from scratch except the objects used, we created a functional library with particle and particle emitter properties and a particle editor that creates and saves properties of a particle via JSON. Unfortunately, we did not win the competition we did get approved to include the library to our professor's language.
+A team of five of us built a particle engine for the Quorum programming language, a language our professor designed, for our university's engineering senior design competition. We built almost everything from scratch.
+
+I built the JSON preset format that defines each effect, and the emitter system that reads those presets and controls how particles are emitted: their spread, speed and color. It ships with eight presets, including fire, smoke, rain, snow, explosion and fireworks.
+
+We didn't win the competition, but the library was approved for inclusion in Quorum.

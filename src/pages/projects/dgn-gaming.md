@@ -1,18 +1,23 @@
 ---
-layout: ../../layouts/ProjectsLayout.astro
 title: DGN Gaming
-slug: dgn-gaming
+description: "A scroll-animated landing page for a Valorant esports team."
 date: 2023-06-12T21:56:09.587Z
-description: A Valorant e-sports team.
 image: /project/dgn-gaming/cover.png
-type: project
-technologies:
-    - gsap
-    - vite
-    - tailwindcss
 feature: true
-demo: https://dgn.jkbro.dev/
+technologies:
+    - GSAP
+    - Vite
+    - TailwindCSS
+layout: ../../layouts/ProjectsLayout.astro
+type: project
 github: https://github.com/xjkbro/gsap-sandbox/tree/master/dgn-landing
+live: https://dgn.jkbro.dev/
 ---
 
-I aimed to enhance the professionalism of DGN by transforming it into an official landing page. However, with my existing front-end skills, achieving the desired outcome proved to be challenging. Determined to create something exceptional, I took the initiative to expand my knowledge and learned GSAP and ThreeJS. By leveraging these powerful libraries, I successfully crafted a visually stunning landing page with captivating animations, elevating it to a level of premium quality surpassing my previous creations.
+I play with DGN, a Valorant team, and help run it. I wanted it to feel like an official organization, so I built its website.
+
+My front-end skills at the time weren't enough for the effect I had in mind, so I taught myself GSAP and built the page in about two weeks.
+
+- Scroll-driven animation across five sections (About, Purpose, Community, Prestige and Join), built with GSAP ScrollTrigger timelines
+- Split-text reveals and motion-path animation
+- Vite and Tailwind for the build and styling

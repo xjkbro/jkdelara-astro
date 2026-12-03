@@ -1,6 +1,8 @@
 ---
 import ListLayout from "../layouts/ListLayout.astro";
-const projects = await Astro.glob("../pages/projects/*.md");
+const projects = (await Astro.glob("../pages/projects/*.md")).filter(
+	(project) => !project.frontmatter.archived
+);
 projects.sort(
 	// @ts-ignore
 	(a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)

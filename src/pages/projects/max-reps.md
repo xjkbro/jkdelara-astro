@@ -1,26 +1,22 @@
 ---
 title: MaxReps
-description: Fitness Tracker Social Platform
+description: "A workout tracker I keep coming back to as my skills grow."
 date: 2020-02-10T00:30:59.091Z
 image: /project/max-reps/cover.png
 feature: true
 technologies:
     - MongoDB
-    - NodeJS
-    - React
-    - TailwindCSS
     - ExpressJS
+    - React
+    - NodeJS
+    - TailwindCSS
 layout: ../../layouts/ProjectsLayout.astro
 type: project
-github: https://github.com/xjkbro/MaxReps
-demo: https://maxreps.jkbro.dev/
+live: https://maxreps.jkbro.dev/
 ---
 
-My feature project that I wish to build as my skills grow. MaxReps is a MERN stack web application that is meant to help fitness enthusiast to record their fitness goals while in the gym. Users are able to create an account, login, and view their workouts that they recorded by date. Please feel free to try out the application. If you don't want to create an account, here is a test account you can use.
+MaxReps lets lifters log their workouts at the gym and look back at them by date. It's the project I keep returning to as my skills grow.
 
-```
-Email: test@maxreps.com
-Password: 123
-```
+The live version is the original 2020 build, a MERN stack application with React, Express and MongoDB. Users create an account, record their workouts, and view them by date.
 
-Due to Heroku Removing their Free Tier, the demo is not completely available at the moment and will be working on putting it back up. I have a backup that allows you to just login and view the current data. You are unable to interact with the database as of right now.
+I've prototyped rewrites in Next.js and Laravel, and a full revamp is planned.

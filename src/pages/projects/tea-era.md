@@ -1,19 +1,20 @@
 ---
 title: Tea Era
-description: Nucamp Bootcamp Capstone Project
+description: "A website for an imaginary tea shop, my Nucamp bootcamp capstone."
 date: 2021-01-11T03:37:20.884Z
 image: /project/tea-era/cover.png
-feature: true
+feature: false
 technologies:
-    - BootstrapCSS
-    - ExpressJS
-    - NodeJS
     - React
-    - MongoDB
+    - Bootstrap
+    - React Router
 layout: ../../layouts/ProjectsLayout.astro
 type: project
 github: https://github.com/xjkbro/tea-era-react
-demo: https://teaera.netlify.app/
+live: https://teaera.netlify.app/
+hosting: "Netlify"
 ---
 
-A personal project for an imaginary tea shop to use the skills we acquired during the bootcamp. With the demo in the link below, includes the use of many Bootstrap elements along with React, React Strap and Animations. In the bootcamp, we were also taught to transform our current application and make it a mobile application using React Native.
+I built this to put together what the bootcamp taught me: React components, routing and a Bootstrap layout.
+
+It has six pages: home, menu, teas, location, nearby attractions and contact. It runs entirely in the browser, with its content kept in plain JavaScript files.

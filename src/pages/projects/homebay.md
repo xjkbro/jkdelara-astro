@@ -13,6 +13,7 @@ technologies:
     - Govee API
 layout: ../../layouts/ProjectsLayout.astro
 type: project
+hosting: "Runs on a Raspberry Pi 4 at home"
 github: https://github.com/xjkbro/homebay
 ---
 

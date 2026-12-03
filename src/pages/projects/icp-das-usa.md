@@ -1,21 +1,27 @@
 ---
 title: ICP DAS USA
-description: A B2B commerce website for Automation Industry
+description: "The B2B e-commerce site for an industrial automation company, which I redesigned and ran day to day from 2021 to 2023."
 date: 2021-09-15T03:53:09.502Z
 image: /project/icpdas-usa/cover.webp
-feature: true
+feature: false
 technologies:
+    - PHP
+    - MySQL
     - BootstrapCSS
-    - CSS
-    - HTML
+    - TailwindCSS
     - JavaScript
     - jQuery
-    - PHP
-    - TailwindCSS
-    - WordPress
+    - HTML
+    - CSS
 layout: ../../layouts/ProjectsLayout.astro
 type: project
-demo: https://icpdas-usa.com/
+live: https://icpdas-usa.com/
 ---
 
-ICP DAS USA Inc is the website that I helped polish, redesign, optimized and manage day to day for my company. The website is my current employer's official website and owns many other small businesses LSJTech, eAthenaTech, and UVGenie that I also manage. This website in particular is a PHP based website build in 2007 with a custom CMS using MySQL to hold content for our 2000+ products that we offer, newsletters, press releases, articles, support software and drivers, webinars, etc. The website has had many iterations of changes over the years and recently, the new design changes were done by me.
+A PHP site with a custom CMS, built in 2007, serving more than 2000 products plus newsletters, press releases, drivers and webinars.
+
+During my time there I redesigned the site, which grew organic traffic by 25%. I built the APIs and scripts that tracked leads through the sales funnel, and managed the server that hosted the site and three partner organizations' sites. I also led a small team through six projects.
+
+I designed their new logo too, which replaced one they had used for over 20 years.
+
+The site is unchanged since I left. The design, integrations and logo are all still live.

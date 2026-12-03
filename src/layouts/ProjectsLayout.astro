@@ -4,7 +4,7 @@ import Heading from "../components/Heading.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import "../styles/prose.css";
 import Highlight from "../components/Highlight.astro";
-const { title, image, github, demo, technologies, description } =
+const { title, image, github, live, video, hosting, technologies, description } =
 	Astro.props.frontmatter;
 ---
 
@@ -63,11 +63,21 @@ const { title, image, github, demo, technologies, description } =
 				</div>
 
 				<CodeCopy />
+				{
+					hosting && (
+						<p class="px-4 text-sm text-neutral-500">
+							Hosting: {hosting}
+						</p>
+					)
+				}
 				<div class="prose rounded-lg p-4 mt-4 mb-12">
 					<slot />
 					<hr />
-					{github && <a href={github}>Github</a>}
-					{demo && <a href={demo}>Demo</a>}
+					<p class="flex flex-wrap gap-6">
+						{github && <a href={github}>GitHub</a>}
+						{live && <a href={live}>Live Site</a>}
+						{video && <a href={video}>Demo Video</a>}
+					</p>
 				</div>
 			</article>
 			<Footer />

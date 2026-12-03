@@ -1,17 +1,21 @@
 ---
-layout: ../../layouts/ProjectsLayout.astro
 title: Donut Boy
-slug: donut-boy
+description: "A Three.js game where you catch falling donuts in a box."
 date: 2023-06-20T21:56:09.587Z
-description: A donut packing game built with ThreeJS.
 image: /project/donut-boy/cover.png
-type: project
+feature: false
 technologies:
-    - typescript
-    - vite
-demo: https://donutboy.jkbro.dev
-feature: true
+    - ThreeJS
+    - TypeScript
+    - Vite
+layout: ../../layouts/ProjectsLayout.astro
+type: project
 github: https://github.com/xjkbro/hello-threejs/tree/main/donutboy
+live: https://donutboy.jkbro.dev
 ---
 
-My goal was to create a game with ThreeJS with the knowledge that I have learned in the first two chapters of ThreeJS Journey. I decided to create a donut packing game where the player must pack as many donuts as possible into a box. The game is over when the player misses 3 donuts. Try to beat my high score of 29!
+I made this while working through Three.js Journey. By my first project I could draw shapes, give them materials, and control how objects move, so I started experimenting and ended up with a game, built in a few hours.
+
+Move the mouse to steer the box and catch as many donuts as you can. Miss three and it's over, and it speeds up as you play. My high score is 29.
+
+Desktop only. Press Space to start.

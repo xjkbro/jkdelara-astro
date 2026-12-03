@@ -16,8 +16,8 @@ technologies:
     - Docker
 layout: ../../layouts/ProjectsLayout.astro
 type: project
-github: https://github.com/xjkbro/watchparty
-demo: https://watchparty.jsondelara.com
+hosting: "Self-hosted on Dokploy"
+live: https://watchparty.jsondelara.com
 ---
 
 Watchparty is a shared watchlist for you and the people you watch with. Create a group, invite people with a link, search for movies, shows, and anime, and mark what you've already seen.

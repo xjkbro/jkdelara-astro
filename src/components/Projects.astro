@@ -1,7 +1,7 @@
 ---
 const projects = await Astro.glob("../pages/projects/*.md");
 const featuredProjects = projects.filter(
-	(project) => project.frontmatter.feature
+	(project) => project.frontmatter.feature && !project.frontmatter.archived
 );
 featuredProjects.sort(
 	// @ts-ignore
