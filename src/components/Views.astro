@@ -1,0 +1,37 @@
+---
+// Read-only page view count from the self-hosted Umami instance.
+// The share ID only grants read access to stats that are already public.
+---
+
+<span id="views" class="hidden"></span>
+
+<script>
+	const UMAMI = "https://analytics.jkdelara.com";
+	const SHARE_ID = "b2PpANyRDeN8plT3";
+
+	async function showViews() {
+		const el = document.getElementById("views");
+		if (!el) return;
+		try {
+			const share = await fetch(`${UMAMI}/api/share/${SHARE_ID}`).then(
+				(r) => r.json()
+			);
+			const params = new URLSearchParams({
+				startAt: "0",
+				endAt: String(Date.now()),
+				url: location.pathname,
+			});
+			const stats = await fetch(
+				`${UMAMI}/api/websites/${share.websiteId}/stats?${params}`,
+				{ headers: { "x-umami-share-token": share.token } }
+			).then((r) => r.json());
+			const count = Number(stats.pageviews);
+			if (!Number.isFinite(count) || count < 1) return;
+			el.textContent = `${count.toLocaleString()} ${count === 1 ? "view" : "views"}`;
+			el.classList.remove("hidden");
+		} catch {
+			// Stay hidden if analytics is unreachable.
+		}
+	}
+	showViews();
+</script>
