@@ -28,12 +28,12 @@ Watchparty is now used by a small group of friends and family.
 
 Highlights:
 
-    - Search movies, TV shows, and anime in one place using TMDB and AniList, with trailers and where-to-watch info
-    - Groups you join by invite link, each with its own shared list
-    - Seen status is shared per group, while ratings stay personal
-    - Installable as a PWA with push notifications
-    - Profile photos stored in S3-compatible storage
-    - Dockerized and self-hosted on Dokploy, with health checks and migrations on every deploy
+- Search movies, TV shows, and anime in one place using TMDB and AniList, with trailers and where-to-watch info
+- Groups you join by invite link, each with its own shared list
+- Seen status is shared per group, while ratings stay personal
+- Installable as a PWA with push notifications
+- Profile photos stored in S3-compatible storage
+- Dockerized and self-hosted on Dokploy, with health checks and migrations on every deploy
 
 ![Watchparty](/project/watchparty/list-view.png)
 ![Watchparty](/project/watchparty/search-view.png)

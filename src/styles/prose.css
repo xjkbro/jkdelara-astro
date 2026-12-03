@@ -1,0 +1,36 @@
+/* Long-form reading: proportional body text, monospace for everything technical. */
+.prose {
+	font-family: "Inter", system-ui, sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	max-width: none;
+}
+.prose :is(h1, h2, h3, h4, h5, h6, code, pre, pre *, kbd, samp) {
+	font-family: "JetBrains Mono", monospace;
+}
+.prose :where(h2) {
+	margin-top: 2.5em;
+}
+.prose :where(li) {
+	margin-top: 0.4em;
+	margin-bottom: 0.4em;
+}
+.prose :where(a) {
+	text-underline-offset: 3px;
+}
+/* Inline code (not code blocks) gets a subtle chip instead of backticks. */
+.prose :where(:not(pre) > code) {
+	font-size: 0.875em;
+	padding: 0.15em 0.4em;
+	background: rgb(0 0 0 / 0.06);
+	border-radius: 0.25rem;
+	font-weight: 500;
+}
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+	content: none;
+}
+/* Default marker colour is too faint. */
+.prose :where(ul > li, ol > li)::marker {
+	color: #404040;
+}

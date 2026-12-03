@@ -15,17 +15,19 @@ import Footer from "../components/Footer.astro";
 >
 	<Header />
 	<main class="h-full relative">
-		<section
-			class="border-t border-black py-12 text-xs md:text-normal"
-		>
-			<Intro class="md:hidden px-4 pb-8" />
-			<div class="flex">
-				<div class="flex flex-col gap-8">
-					<Intro class="hidden md:block text-right pr-8 pl-8" />
-					<Socials />
-				</div>
-				<Experience />
+		<section class="flex border-t border-black">
+			<div class="min-w-[27vw] text-right">
+				<h2 class="text-2xl mt-4 mr-4 md:text-5xl md:mt-8 md:mr-8">ABOUT</h2>
 			</div>
+			<Intro
+				class="pl-4 md:pl-8 pr-4 mt-5 md:mt-10 mb-6 md:mb-10 max-w-[60ch] text-sm md:text-lg leading-relaxed"
+			/>
+		</section>
+		<section
+			class="flex border-t border-black py-12 text-xs md:text-normal"
+		>
+			<Socials />
+			<Experience />
 		</section>
 		<section class="flex border-t border-black">
 			<Projects />

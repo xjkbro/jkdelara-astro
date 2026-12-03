@@ -24,17 +24,17 @@ HomeBay started as a solution to a common family problem: we needed a central pl
 
 This project transforms a Raspberry Pi 4 and touchscreen (800x480) into an always-on family dashboard that everyone can glance at to see:
 
-    - Today's calendar events
-    - This week's or month's schedule
-    - Current weather
-    - School lunch menu
-    - Smart home light controls
+- Today's calendar events
+- This week's or month's schedule
+- Current weather
+- School lunch menu
+- Smart home light controls
 
 
 Equipment:
 
-    - Raspberry Pi 4
-    - 7" Touchscreen (800x480)
+- Raspberry Pi 4
+- 7" Touchscreen (800x480)
 
 
 ![IRL](/project/homebay/cover.png)
