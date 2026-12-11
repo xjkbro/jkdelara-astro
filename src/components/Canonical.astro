@@ -1,0 +1,11 @@
+---
+// jkdelara.com is the original home of every page; jsondelara.com mirrors the
+// notes and projects and points its canonical URLs here.
+// Pages build as directories and nginx redirects `/note/x` to `/note/x/`, so
+// the trailing-slash form is the one that loads without a redirect.
+const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+const canonical = new URL(path, Astro.site).href;
+---
+
+<link rel="canonical" href={canonical} />
+<meta property="og:url" content={canonical} />

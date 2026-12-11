@@ -7,11 +7,14 @@ import Projects from "../components/Projects.astro";
 import Blog from "../components/Blog.astro";
 import Layout from "../layouts/Layout.astro";
 import Footer from "../components/Footer.astro";
+import { describe, getProfile } from "../lib/api";
+
+const profile = await getProfile();
 ---
 
 <Layout
-	title="Jason-Kyle De Lara | Senior Software Engineer"
-	description="Senior software engineer building payment systems, kiosks, and full-stack web apps."
+	title={`${profile.name} | ${profile.headline}`}
+	description={describe(profile)}
 >
 	<Header />
 	<main class="h-full relative">

@@ -1,9 +1,11 @@
 ---
-const { class: className = "" } = Astro.props;
----
+import { describe, getProfile } from "../lib/api";
 
+const { class: className = "" } = Astro.props;
+const profile = await getProfile();
+const role = profile.current_role;
+---
 <p class={className}>
-	Senior software engineer building payment systems, kiosks, and full-stack
-	web apps. Based in Southern California. Currently at Mojave Payment
-	Technologies.
+	{describe(profile)}
+	{role && ` Currently at ${role.organization}.`}
 </p>
