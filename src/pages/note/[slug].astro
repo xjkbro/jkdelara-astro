@@ -1,0 +1,14 @@
+---
+import NotesLayout from "../../layouts/NotesLayout.astro";
+import { getNote, getNotes } from "../../lib/api";
+
+export async function getStaticPaths() {
+	return (await getNotes()).map(({ slug }) => ({ params: { slug } }));
+}
+
+const { html, markdown, ...note } = await getNote(Astro.params.slug!);
+---
+
+<NotesLayout {...note}>
+	<Fragment set:html={html} />
+</NotesLayout>

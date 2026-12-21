@@ -1,0 +1,14 @@
+---
+import ProjectsLayout from "../../layouts/ProjectsLayout.astro";
+import { getProject, getProjects } from "../../lib/api";
+
+export async function getStaticPaths() {
+	return (await getProjects()).map(({ slug }) => ({ params: { slug } }));
+}
+
+const { html, markdown, ...project } = await getProject(Astro.params.slug!);
+---
+
+<ProjectsLayout {...project}>
+	<Fragment set:html={html} />
+</ProjectsLayout>

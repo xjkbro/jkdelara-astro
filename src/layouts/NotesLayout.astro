@@ -1,10 +1,15 @@
 ---
+import Canonical from "../components/Canonical.astro";
 import Footer from "../components/Footer.astro";
 import Heading from "../components/Heading.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import "../styles/prose.css";
 import Views from "../components/Views.astro";
-const { title, image, date, description } = Astro.props.frontmatter;
+import type { NoteSummary } from "../lib/api";
+
+type Props = NoteSummary;
+
+const { title, image, date, description } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -33,6 +38,7 @@ const { title, image, date, description } = Astro.props.frontmatter;
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<Canonical />
 		<script defer src="https://analytics.jkdelara.com/script.js" data-website-id="53fb57e5-35f5-47d2-bacc-353a6e720440"></script>
 	</head>
 	<body class="antialiased">
@@ -43,7 +49,7 @@ const { title, image, date, description } = Astro.props.frontmatter;
 				<Heading />
 				<h1 class="text-5xl p-4">{title}</h1>
 				{
-					(image == "" || image) && (
+					image && (
 						<img
 							src={image}
 							class="w-full aspect-video"

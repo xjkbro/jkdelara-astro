@@ -1,0 +1,12 @@
+.git
+.gitignore
+.astro
+.env
+.env.*
+.frontmatter
+.vscode
+dist
+node_modules
+Dockerfile
+docker-compose.yml
+README.md
