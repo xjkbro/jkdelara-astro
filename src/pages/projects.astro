@@ -1,12 +1,8 @@
 ---
 import ListLayout from "../layouts/ListLayout.astro";
-const projects = (await Astro.glob("../pages/projects/*.md")).filter(
-	(project) => !project.frontmatter.archived
-);
-projects.sort(
-	// @ts-ignore
-	(a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
-);
+import { getProjects } from "../lib/api";
+
+const projects = (await getProjects()).filter((project) => !project.archived);
 ---
 
 <ListLayout title="All Projects">
@@ -15,13 +11,13 @@ projects.sort(
 	>
 		{
 			projects.map((project) => (
-				<a href={project.url}>
+				<a href={`/projects/${project.slug}`}>
 					<img
-						src={project.frontmatter.image}
-						alt={project.frontmatter.title}
+						src={project.image}
+						alt={project.title}
 						class=" aspect-video object-cover"
 					/>
-					<span>{project.frontmatter.title}</span>
+					<span>{project.title}</span>
 				</a>
 			))
 		}

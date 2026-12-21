@@ -1,0 +1,29 @@
+---
+import NotesList from "../../components/NotesList.astro";
+import ListLayout from "../../layouts/ListLayout.astro";
+import { getNotes, type NoteSummary } from "../../lib/api";
+
+// One page per category in use, so a category added in the CMS gets its own.
+export async function getStaticPaths() {
+	const notes = await getNotes();
+	const categories = [...new Set(notes.flatMap((note) => note.categories))];
+	return categories.map((category) => ({
+		params: { category },
+		props: {
+			notes: notes.filter((note) => note.categories.includes(category)),
+		},
+	}));
+}
+
+interface Props {
+	notes: NoteSummary[];
+}
+
+const { category } = Astro.params as { category: string };
+const { notes } = Astro.props;
+const name = category.charAt(0).toUpperCase() + category.slice(1);
+---
+
+<ListLayout title={`All ${name} Notes`}>
+	<NotesList notes={notes} />
+</ListLayout>

@@ -12,8 +12,10 @@
 
 		let timer: number | undefined;
 		button.addEventListener("click", async () => {
+			// The API wraps each line in a block, so innerText would double the newlines.
+			const code = pre.querySelector("code") ?? pre;
 			try {
-				await navigator.clipboard.writeText(pre.innerText.trimEnd());
+				await navigator.clipboard.writeText((code.textContent ?? "").trimEnd());
 				button.textContent = "Copied";
 			} catch {
 				button.textContent = "Failed";

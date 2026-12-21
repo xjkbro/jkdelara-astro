@@ -1,0 +1,32 @@
+---
+import type { NoteSummary } from "../lib/api";
+import Highlight from "./Highlight.astro";
+
+interface Props {
+	notes: NoteSummary[];
+}
+
+const { notes } = Astro.props;
+---
+
+<section class="flex flex-col gap-2">
+	{
+		notes.map((note) => (
+			<div class="grid grid-cols-8 items-center">
+				<div class="flex gap-2 col-span-6 items-center">
+					{note.categories.map((cat) => (
+						<Highlight>
+							<a href={`/notes/${cat}`}>{cat}</a>
+						</Highlight>
+					))}
+					<a class="underline" href={`/note/${note.slug}`}>
+						{note.title}
+					</a>
+				</div>
+				<div class="col-span-2 text-xs text-right">
+					{new Date(note.date).toDateString()}
+				</div>
+			</div>
+		))
+	}
+</section>

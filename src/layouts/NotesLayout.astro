@@ -5,7 +5,11 @@ import Heading from "../components/Heading.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import "../styles/prose.css";
 import Views from "../components/Views.astro";
-const { title, image, date, description } = Astro.props.frontmatter;
+import type { NoteSummary } from "../lib/api";
+
+type Props = NoteSummary;
+
+const { title, image, date, description } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -45,7 +49,7 @@ const { title, image, date, description } = Astro.props.frontmatter;
 				<Heading />
 				<h1 class="text-5xl p-4">{title}</h1>
 				{
-					(image == "" || image) && (
+					image && (
 						<img
 							src={image}
 							class="w-full aspect-video"

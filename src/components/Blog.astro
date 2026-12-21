@@ -1,9 +1,7 @@
 ---
-const notes = await Astro.glob("../pages/note/*.md");
-notes.sort(
-	// @ts-ignore
-	(a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
-);
+import { getNotes } from "../lib/api";
+
+const notes = (await getNotes()).slice(0, 10);
 ---
 
 <div class="min-w-[27vw] text-right">
@@ -11,11 +9,10 @@ notes.sort(
 </div>
 <ul class="w-fit min-h-[12rem] pl-8 flex flex-col gap-2 my-4">
 	{
-		notes.slice(0, 10).map((note) => {
-			if (note.frontmatter.draft) return null;
+		notes.map((note) => {
 			return (
 				<li class="underline text-xs md:text-normal">
-					<a href={note.url}>{note.frontmatter.title}</a>
+					<a href={`/note/${note.slug}`}>{note.title}</a>
 				</li>
 			);
 		})

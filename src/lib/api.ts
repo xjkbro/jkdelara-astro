@@ -62,3 +62,62 @@ export function getProfile(): Promise<Profile> {
 export function describe(p: Profile): string {
 	return p.location ? `${p.short_bio} Based in ${p.location}.` : p.short_bio;
 }
+
+export interface ProjectSummary {
+	slug: string;
+	title: string;
+	description: string;
+	/** ISO 8601 */
+	date: string;
+	image: string | null;
+	technologies: string[] | null;
+	github?: string | null;
+	live?: string | null;
+	video?: string | null;
+	hosting?: string | null;
+	/** Shown on the home page */
+	feature: boolean;
+	/** Hidden from the lists, but its page still exists */
+	archived: boolean;
+}
+
+export interface Project extends ProjectSummary {
+	html: string;
+	markdown: string;
+}
+
+export interface NoteSummary {
+	slug: string;
+	title: string;
+	description: string;
+	/** ISO 8601 */
+	date: string;
+	image: string | null;
+	categories: string[];
+}
+
+export interface Note extends NoteSummary {
+	html: string;
+	markdown: string;
+}
+
+const newestFirst = (a: { date: string }, b: { date: string }) =>
+	Date.parse(b.date) - Date.parse(a.date);
+
+/** Every published project, archived ones included, newest first. */
+export async function getProjects(): Promise<ProjectSummary[]> {
+	return (await request<ProjectSummary[]>("/projects")).sort(newestFirst);
+}
+
+export function getProject(slug: string): Promise<Project> {
+	return request<Project>(`/projects/${encodeURIComponent(slug)}`);
+}
+
+/** Every published note, newest first. The API leaves drafts out. */
+export async function getNotes(): Promise<NoteSummary[]> {
+	return (await request<NoteSummary[]>("/notes")).sort(newestFirst);
+}
+
+export function getNote(slug: string): Promise<Note> {
+	return request<Note>(`/notes/${encodeURIComponent(slug)}`);
+}

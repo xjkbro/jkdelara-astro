@@ -5,8 +5,12 @@ import Heading from "../components/Heading.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import "../styles/prose.css";
 import Highlight from "../components/Highlight.astro";
+import type { ProjectSummary } from "../lib/api";
+
+type Props = ProjectSummary;
+
 const { title, image, github, live, video, hosting, technologies, description } =
-	Astro.props.frontmatter;
+	Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -45,11 +49,15 @@ const { title, image, github, live, video, hosting, technologies, description } 
 			>
 				<Heading />
 				<h1 class="text-5xl p-4">{title}</h1>
-				<img
-					src={image}
-					class="w-full aspect-video"
-					alt={`${title} feature image`}
-				/>
+				{
+					image && (
+						<img
+							src={image}
+							class="w-full aspect-video"
+							alt={`${title} feature image`}
+						/>
+					)
+				}
 				<div class="flex justify-between items-center px-4 my-4">
 					<div class="flex gap-2 flex-wrap">
 						{
